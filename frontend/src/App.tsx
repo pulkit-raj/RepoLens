@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
-
+import SearchForm from './SearchForm'
+import RepoCard from './RepoCard'
 function App() {
   const [status, setStatus] = useState("Checking...");
   const [message, setMessage] = useState("");
@@ -27,6 +28,16 @@ function App() {
   return (
     <main className="container">
       <h1>RepoLens</h1>
+
+      <SearchForm />
+
+      <RepoCard
+        name="fastapi/fastapi"
+        description="A Python framework for building APIs."
+        stars={105139}
+        url="https://github.com/fastapi/fastapi"
+      />
+
       <p>AI-powered Codebase Intelligence Platform</p>
 
       <section className="status-card">
