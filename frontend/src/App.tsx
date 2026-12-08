@@ -163,14 +163,17 @@ export default function App() {
 
   return (
     <main className="container">
-      <h1>RepoLens</h1>
+      <header className="app-header">
+        <h1>RepoLens</h1>
+        <p>Find GitHub repositories and save them to your collection.</p>
+      </header>
 
       <SearchForm onSearch={searchRepository} loading={loading} />
 
       {searchError && <p role="alert">{searchError}</p>}
 
       {repository && (
-        <div>
+        <div className="search-result">
           <RepoCard
             name={repository.full_name}
             description={repository.description ?? 'No description provided.'}
@@ -210,8 +213,6 @@ export default function App() {
           />
         ))}
       </section>
-
-      <p>AI-powered Codebase Intelligence Platform</p>
 
       <section className="status-card">
         <h2>Backend Connection</h2>
