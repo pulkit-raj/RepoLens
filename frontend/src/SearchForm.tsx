@@ -1,18 +1,31 @@
 import { useState } from 'react'
 
-export default function SearchForm() {
+type SearchFormProps = {
+  onSearch: (query: string) => void
+  loading: boolean
+}
+
+export default function SearchForm({ onSearch, loading }: SearchFormProps) {
   const [query, setQuery] = useState('')
 
   return (
-    <form onSubmit={(event) => event.preventDefault()}>
-      <label htmlFor="repo-search">Search for a GitHub repository</label>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (!loading) onSearch(query)
+      }}
+    >
+      <label htmlFor="repo-search">GitHub repository</label>
       <input
         id="repo-search"
         type="search"
-        placeholder="fastapi/fastapi"
+        placeholder="octocat/Hello-World"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
+      <button type="submit" disabled={loading}>
+        {loading ? 'Searching…' : 'Search'}
+      </button>
     </form>
   )
 }
